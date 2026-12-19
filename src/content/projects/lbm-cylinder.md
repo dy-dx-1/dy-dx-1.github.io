@@ -4,7 +4,6 @@ description: "Extended a MATLAB lattice Boltzmann solver from a lid-driven cavit
 category: "Course Project"
 year: "2024"
 tags:
-  - CFD
   - Lattice Boltzmann
   - MATLAB
   - Python
@@ -38,15 +37,15 @@ gallery:
 
 ## Overview
 
-For my third-year integrative project (MEC3900), Dr. Sami Ammar asked for an educational MATLAB tool that simulates turbulent flow around airfoils with the lattice Boltzmann method (LBM). Starting from an [existing open-source D2Q9 solver](https://github.com/rlee32/lbm_matlab) for a lid-driven cavity, I adapted and extended it to model flow through a channel around a circular or square cylinder, as a foundation for future airfoil work. The method was new to me, so the project started with learning LBM from the literature, mainly Krüger et al.'s textbook.
+For my third-year project (MEC3900) at Polytechnique, I developped an educational MATLAB tool to simulate turbulent flow around a cylinder with the lattice Boltzmann method (LBM). The goal was for the project to lay the foundation to eventually simulate turbulent flow around airfoils. Starting from an [existing open-source D2Q9 solver](https://github.com/rlee32/lbm_matlab) for a lid-driven cavity, I adapted and extended it to model flow through a channel around a circular or square cylinder. The LBM was new to me, so the project started with learning LBM from the literature, mainly through Krüger et al.'s textbook.
 
 ## Engineering Highlights
 
-- **Validated the starting point first.** Before changing the physics, I checked the cavity solver against Ghia et al.'s benchmark data from Re = 100 to 10,000. Getting acceptable errors (under 15% at most points) required reworking how parameters were specified: imposing the Reynolds number and relaxation time τ directly instead of physical properties and time step, which also made it much easier to find stable settings.
-- **New boundary conditions for high Reynolds numbers.** I replaced the original Zou-He inlet, which the literature reports introduces spurious high-wavenumber noise at high Re, with a halfway bounce-back velocity inlet, an anti-bounce-back pressure outlet with extrapolated outlet velocity, and no-slip bounce-back on the walls and obstacle.
-- **Aerodynamic coefficients.** I implemented drag and lift through the momentum exchange method, and the pressure coefficient from density along the cylinder surface. A Python script post-processes the logged values.
-- **96% faster.** Using MATLAB's profiler, I optimized the numerical loop and visualization, cutting a reference simulation from 93.3 s to 3.8 s.
-- **Usable as a teaching tool.** All physical and visualization options are grouped at the top of the script (Reynolds number, τ, domain size and ratio, obstacle shape and size, velocity/pressure fields, streamlines, vectors), and the code was split into commented modules. I also added a square obstacle as an alternative to the circular cylinder.
+- Validated the initial solver by checking the data against Ghia et al.'s benchmark from Re = 100 to Re = 10 000. Getting acceptable errors (under 15% at most points) required reworking how parameters were specified: imposing the Reynolds number and relaxation time τ directly instead of physical properties and time step, which also made it much easier to find stable settings.
+- Replaced the original Zou-He inlet, which the literature reports introduces untrustworthy noise at high Re, with a halfway bounce-back velocity inlet, an anti-bounce-back pressure outlet with extrapolated outlet velocity, and no-slip bounce-back on the walls and obstacle.
+- Implemented drag and lift through the momentum exchange method, and the pressure coefficient from density along the cylinder surface. I also wrote a Python script to post-process the logged values. 
+- Using MATLAB's profiler, I optimized the numerical loop and visualization, cutting a reference simulation from 93.3 s to 3.8 s.
+- Kept the code easy to maintain and use: all physical and visualization options are grouped and easily accessible (Reynolds number, τ, domain size and ratio, obstacle shape and size, velocity/pressure fields, streamlines, vectors), and the code was split into commented modules. I also added a square obstacle as an alternative to the circular cylinder.
 
 ## Outcome
 

@@ -31,7 +31,7 @@ gallery:
 
 ## Overview
 
-Designed and built a custom drive system that motorizes my hand-cranked standing desk. I managed and executed the full project, from load measurements and drivetrain sizing to CAD, 3D printing, electronics, and firmware.
+Designed and built a custom drive system that motorizes my originally hand-cranked standing desk. I managed and executed the full project, from load measurements and drivetrain sizing to CAD, 3D printing, electronics, and firmware.
 
 ## Engineering Highlights
 
@@ -43,4 +43,4 @@ Designed and built a custom drive system that motorizes my hand-cranked standing
 
 ## Outcome
 
-I use it daily. The desk lowers in about 1 min 45 s and raises in about 2 minutes, roughly the length of a short break. The analytical prediction was 1 min 27 s, and the gap on the way up is most likely the budget motor falling short of its rated speed curve. The final build uses about $120 CAD of hardware, a fraction of the price of a new electric desk frame. Its main drawback is noise from the large printed gear, a fair trade-off for the cost.
+I use it daily. The desk lowers in about 1 min 45 s and raises in about 2 minutes, roughly the length of a short break. The analytical prediction was 1 min 27 s, and the gap on the way up is most likely the budget motor falling short of its rated speed curve. The final build uses about $120 CAD of hardware, a fraction of the price of a new electric desk frame. Its main drawback is noise from the large printed gear, which I deemed a fair trade-off for the cost.

@@ -6,7 +6,6 @@ year: "2022-2025"
 tags:
   - Mechanical Design
   - CAD
-  - FEA
   - Python
   - 3D Printing
   - Robotics
@@ -41,11 +40,11 @@ gallery:
 
 ## Overview
 
-I designed the airless, 3D-printed wheels of PolyOrbite's rovers and iterated on them every year from 2021 to 2025. The wheels are printed in 95A TPU and have to grip loose and rocky terrain while protecting the rims and the rover from impacts. The design, analysis, testing, and documentation are my own work.
+I designed the airless, 3D-printed wheels of PolyOrbite's rovers and iterated on them every year from 2021 to 2025. The wheels are printed in 95A TPU and have to grip over loose and rocky terrain while protecting the rims and the rover from impacts. The design, analysis, testing, and documentation are my own work.
 
 ## Engineering Highlights
 
-- **Two-layer damping.** A soft outer layer deforms around rocks for traction, while a stiffer inner layer of spline-shaped springs only collapses fully under major impacts (roughly the rover dropping from 0.5 m). I tuned the inner layer by spline thickness, using hand energy calculations and drop tests on printed wheel sections, with final validations and adjustments on the rover (wheel sections were not entirely representative as they lack the internal pull that a closed circle adds).
+- **Two-layer damping.** A soft outer layer deforms around rocks for traction, while a stiffer inner layer of spline-shaped springs only collapses fully under major impacts (roughly the rover dropping from 0.5 m). I tuned the inner layer by spline thickness, using hand energy calculations and drop tests on printed wheel sections, with final validations and adjustments on the rover (wheel sections were not entirely representative as they lack the internal tension that a closed circle has).
 - **Numerically optimized treads.** From free-body diagrams of a tread entering, pushing through, and leaving loose soil, I derived a piecewise traction function, then wrote a Python script that searched every combination of trapezoidal tread dimensions for the highest average traction. I settled on 18 treads as a compromise between loose and hard ground.
 - **Questioning my own assumptions.** A year later I ran a sensitivity study on the model's main assumption; the ratio between the two contact forces on a tread. It turned out to be more important than I assumed, so I re-estimated it from the rover's weight and motor torque and updated the tread dimensions.
 - **Fixing what competitions revealed.** The grid infill of the outer layer responded differently depending on load direction, so I moved to gyroid infill for an isotropic response at lower mass. I straightened the treads to cut the load on the suspension during pivot turns, and softened the inner layer after noticing that TPU stiffens with age.
@@ -53,4 +52,4 @@ I designed the airless, 3D-printed wheels of PolyOrbite's rovers and iterated on
 
 ## Outcome
 
-The wheels survived every competition season with no shock-related failure on the rover, even after major drops, and the rover climbed steeper slopes each year. The first optimized treads were used at the Canadian Rover Challenge in 2023. In October 2025 the latest wheels drove on simulated lunar regolith at ESA's LUNA facility, during a collaboration with Polytechnique Montréal's MIST Lab and Astrolith. The team never built a test bench to validate the traction model, so I treat it as a principled starting point that field results then supported.
+The wheels survived every competition season with no shock-related failure on the rover, even after major drops, and the rover climbed steeper slopes each year. The first optimized treads were used at the Canadian Rover Challenge in 2023. In October 2025 the latest wheels drove on simulated lunar regolith at ESA's LUNA facility, during a collaboration with Polytechnique Montréal's MIST Lab and Astrolith. 
